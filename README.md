@@ -5,6 +5,8 @@
 [![Last Update](https://img.shields.io/badge/last%20update-2026--12--12-green)](./data/index.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio-purple)](./mcp-server)
+[![CI](https://github.com/Youjin-Pixe/cn-reverse-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Youjin-Pixe/cn-reverse-kit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Youjin-Pixe/cn-reverse-kit)](https://github.com/Youjin-Pixe/cn-reverse-kit/releases/latest)
 
 > 中文逆向知识包 + MCP。把中文社区二十年沉淀的脱壳、调试、反编译、补丁方法写成 AI 能直接调用的技能，让编码 agent 在逆向任务里有据可依。
 
@@ -186,7 +188,13 @@ node scripts/check.js       # 校验字段、章节、引用与 README 一致性
 
 ## 版本
 
-当前版本 [v1.0.0](CHANGELOG.md)，变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 [v1.0.0](https://github.com/Youjin-Pixe/cn-reverse-kit/releases/tag/v1.0.0)，变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 社区
+
+- [Discussions](https://github.com/Youjin-Pixe/cn-reverse-kit/discussions) — 用法讨论、经验交流、方法探讨
+- [Issues](https://github.com/Youjin-Pixe/cn-reverse-kit/issues) — 条目修正、工具缺陷（已配模板）
+- [Security](SECURITY.md) — 安全问题走私有安全公告，不开公开 Issue
 
 ## License
 
