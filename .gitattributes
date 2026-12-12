@@ -1,0 +1,6 @@
+# 文本文件统一 LF，避免跨平台换行差异
+* text=auto eol=lf
+*.md text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.gif binary
