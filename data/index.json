@@ -1,0 +1,613 @@
+{
+  "generatedAt": "2026-12-12",
+  "note": "由 scripts/refresh.js 生成的知识条目索引；字段取自各 ENTRY.md 的 frontmatter。",
+  "entries": [
+    {
+      "id": "anti-debug/anti-debug-countermeasures",
+      "category": "anti-debug",
+      "slug": "anti-debug-countermeasures",
+      "name": "反调试对抗",
+      "description": "梳理 Windows 常见反调试手段的原理与识别方法（API 标志、PEB/NtGlobalFlag、进程堆标志、时间差、断点检测、调试寄存器、硬件/环境特征），以及分析时的观测与处理思路。触发词：反调试、anti-debug、IsDebuggerPresent、PEB、NtGlobalFlag、ScyllaHide、调试器检测。",
+      "tags": [
+        "Windows",
+        "反调试",
+        "PEB",
+        "x64dbg",
+        "分析"
+      ],
+      "source": [
+        "https://evasions.checkpoint.com/src/Anti-Debug/techniques/debug-flags.html",
+        "https://learn.microsoft.com/en-us/windows/win32/api/debugapi/nf-debugapi-isdebuggerpresent",
+        "https://learn.microsoft.com/en-us/windows/win32/ProcThread/zwqueryinformationprocess",
+        "https://arxiv.org/abs/1811.01190"
+      ],
+      "verified": "已核实（Check Point evasion 知识库的反调试标志章节、微软 IsDebuggerPresent 与 ZwQueryInformationProcess 官方文档、反调试综述论文）；具体绕过手法与部分常量数值需按样本实测，标注需人工复核",
+      "path": "knowledge/anti-debug/anti-debug-countermeasures/ENTRY.md"
+    },
+    {
+      "id": "anti-debug/anti-vm-detection",
+      "category": "anti-debug",
+      "slug": "anti-vm-detection",
+      "name": "反虚拟机与沙箱检测",
+      "description": "识别样本中的虚拟机/沙箱环境检测手段（硬件特征、注册表/设备、指令行为、时间与资源特征），并给出分析环境的搭建与观测思路。触发词：反虚拟机、anti-VM、沙箱检测、VMware、VirtualBox、环境检测。",
+      "tags": [
+        "Windows",
+        "Linux",
+        "反虚拟机",
+        "沙箱",
+        "环境检测"
+      ],
+      "source": [
+        "https://evasions.checkpoint.com/src/Evasions/index.html",
+        "https://arxiv.org/abs/1811.01190",
+        "https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsysteminfo"
+      ],
+      "verified": "部分需人工复核：具体厂商特征串与注册表路径随产品版本变化，表中条目只作线索",
+      "path": "knowledge/anti-debug/anti-vm-detection/ENTRY.md"
+    },
+    {
+      "id": "anti-debug/deobfuscation",
+      "category": "anti-debug",
+      "slug": "deobfuscation",
+      "name": "反混淆",
+      "description": "对花指令、控制流平坦化、字符串加密三类常见混淆的识别与还原思路，以及还原后的验证方式。触发词：反混淆、混淆、花指令、控制流平坦化、字符串解密、obfuscation、deobfuscate。",
+      "tags": [
+        "跨平台",
+        "混淆",
+        "反混淆",
+        "静态分析"
+      ],
+      "source": [
+        "https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Features/Base/src/main/help/help/topics/HeadlessAnalyzer/HeadlessAnalyzer.htm",
+        "https://github.com/beautify-web/js-beautify",
+        "https://arxiv.org/abs/1811.01190"
+      ],
+      "verified": "部分需人工复核：混淆器实现千差万别，本条目给识别特征与还原思路，具体样本需实测；自动化去混淆工具的适用范围随版本变化",
+      "path": "knowledge/anti-debug/deobfuscation/ENTRY.md"
+    },
+    {
+      "id": "debugging/breakpoint-techniques",
+      "category": "debugging",
+      "slug": "breakpoint-techniques",
+      "name": "动态调试断点技巧",
+      "description": "按调试目标选择断点类型：软件断点、硬件断点、内存断点、API/符号断点、条件断点与日志断点。触发词：断点、下断、硬件断点、内存断点、条件断点、bp、int3。",
+      "tags": [
+        "Windows",
+        "Linux",
+        "x64dbg",
+        "gdb",
+        "断点"
+      ],
+      "source": [
+        "https://help.x64dbg.com/en/latest/introduction/Commandline.html",
+        "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Breakpoints.html",
+        "https://github.com/NtQuery/Scylla"
+      ],
+      "verified": "已核实（gdb 官方手册断点章节；x64dbg 官方文档命令行页）；x64dbg 图形界面断点菜单的具体快捷键随版本变化，需人工复核",
+      "path": "knowledge/debugging/breakpoint-techniques/ENTRY.md"
+    },
+    {
+      "id": "debugging/debugger-scripting",
+      "category": "debugging",
+      "slug": "debugger-scripting",
+      "name": "调试器脚本与自动化",
+      "description": "把重复的调试动作脚本化：x64dbg 命令脚本、gdb Python、WinDbg 脚本与 Frida 脚本的选型与写法。触发词：调试脚本、x64dbg 脚本、gdb python、自动化调试、批处理。",
+      "tags": [
+        "Windows",
+        "Linux",
+        "x64dbg",
+        "gdb",
+        "Frida",
+        "自动化"
+      ],
+      "source": [
+        "https://help.x64dbg.com/en/latest/introduction/Commandline.html",
+        "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Python-API.html",
+        "https://frida.re/docs/frida-core/"
+      ],
+      "verified": "已核实（gdb 官方 Python API 章节、Frida 官方文档、x64dbg 命令行文档）；x64dbg 脚本文件的具体语法细节需人工复核",
+      "path": "knowledge/debugging/debugger-scripting/ENTRY.md"
+    },
+    {
+      "id": "debugging/frida-instrumentation",
+      "category": "debugging",
+      "slug": "frida-instrumentation",
+      "name": "Frida 动态插桩用法",
+      "description": "Frida 的核心命令行用法：枚举进程、attach/spawn、hook 导出函数与 Objective-C/Java 方法、trace，以及版本匹配与常见失败排查。触发词：Frida、hook、插桩、frida-trace、frida-ps、spawn。",
+      "tags": [
+        "跨平台",
+        "Frida",
+        "hook",
+        "插桩",
+        "Android",
+        "iOS"
+      ],
+      "source": [
+        "https://frida.re/docs/home/",
+        "https://frida.re/docs/frida-core/",
+        "https://pypi.org/project/frida-tools/"
+      ],
+      "verified": "已核实（Frida 官方文档与 frida-tools PyPI 页面，许可为 wxWindows Library Licence 3.1）；Android/iOS 端 frida-server 的部署细节随系统版本变化，需人工复核",
+      "path": "knowledge/debugging/frida-instrumentation/ENTRY.md"
+    },
+    {
+      "id": "debugging/injection-methods",
+      "category": "debugging",
+      "slug": "injection-methods",
+      "name": "注入方法分类",
+      "description": "按实现原理梳理进程内代码注入的常见类别（远程线程、APC、线程劫持、手动映射、DLL 劫持等）与各自的观测点，用于分析样本行为与理解加载器结构。触发词：注入、DLL 注入、CreateRemoteThread、APC、手动映射、loader、投放器。",
+      "tags": [
+        "Windows",
+        "注入",
+        "进程",
+        "分析"
+      ],
+      "source": [
+        "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread",
+        "https://learn.microsoft.com/en-us/windows/win32/sync/asynchronous-procedure-calls",
+        "https://github.com/erocarrera/pefile"
+      ],
+      "verified": "已核实（CreateRemoteThread 与 APC 的微软官方 API 文档）；手动映射/DLL 劫持的细节来自公开技术资料，标注需人工复核",
+      "path": "knowledge/debugging/injection-methods/ENTRY.md"
+    },
+    {
+      "id": "debugging/x64dbg-workflow",
+      "category": "debugging",
+      "slug": "x64dbg-workflow",
+      "name": "x64dbg 调试工作流",
+      "description": "Windows 下用 x64dbg 载入、attach、单步、看栈与寄存器、下断点、dump 与 Scylla 修复的标准流程。触发词：x64dbg、x32dbg、Windows 调试、attach、单步、Scylla、dump。",
+      "tags": [
+        "Windows",
+        "x64dbg",
+        "调试",
+        "Scylla"
+      ],
+      "source": [
+        "https://help.x64dbg.com/en/latest/introduction/Commandline.html",
+        "https://git.x64dbg.cn/x64dbg/x64dbg/src/branch/master/README.md",
+        "https://github.com/NtQuery/Scylla"
+      ],
+      "verified": "已核实（x64dbg 官方文档命令行页、官方仓库 README 的 GPLv3 许可声明）；图形界面菜单路径与快捷键随版本变化，需人工复核",
+      "path": "knowledge/debugging/x64dbg-workflow/ENTRY.md"
+    },
+    {
+      "id": "decompilation/apk-reverse",
+      "category": "decompilation",
+      "slug": "apk-reverse",
+      "name": "APK 逆向",
+      "description": "Android APK 静态分析流程：apktool 解资源、jadx 反编译 DEX、manifest 与加固识别、native so 定位。触发词：APK、Android 逆向、jadx、apktool、smali、dex、加固。",
+      "tags": [
+        "Android",
+        "APK",
+        "jadx",
+        "apktool",
+        "DEX",
+        "smali"
+      ],
+      "source": [
+        "https://github.com/skylot/jadx",
+        "https://www.kali.org/tools/jadx/",
+        "https://ibotpeaches.github.io/Apktool/",
+        "https://docs.remnux.org/discover-the-tools/statically+analyze+code/android"
+      ],
+      "verified": "已核实（jadx 官方仓库与 Kali 工具页的命令行选项、apktool 官方文档、REMnux 文档的许可标注）；加固壳识别与脱壳细节需人工复核",
+      "path": "knowledge/decompilation/apk-reverse/ENTRY.md"
+    },
+    {
+      "id": "decompilation/decompile-output-reconstruction",
+      "category": "decompilation",
+      "slug": "decompile-output-reconstruction",
+      "name": "反编译产物重建",
+      "description": "把反编译伪代码整理成可读、可编译的近似源码：函数边界修正、类型与结构体恢复、重命名、常量还原与导出验证。触发词：反编译产物、重建源码、结构体恢复、重命名、伪代码整理。",
+      "tags": [
+        "跨平台",
+        "Ghidra",
+        "IDA",
+        "重建",
+        "类型恢复"
+      ],
+      "source": [
+        "https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Features/Base/src/main/help/help/topics/HeadlessAnalyzer/HeadlessAnalyzer.htm",
+        "https://docs.hex-rays.com/licenses/apache-license-for-ghidra"
+      ],
+      "verified": "部分需人工复核：各工具的导出菜单与脚本 API 随版本变化，具体操作以目标版本界面/文档为准",
+      "path": "knowledge/decompilation/decompile-output-reconstruction/ENTRY.md"
+    },
+    {
+      "id": "decompilation/disassembly-basics",
+      "category": "decompilation",
+      "slug": "disassembly-basics",
+      "name": "反汇编基础",
+      "description": "读懂反汇编所需的基础：x86/x64 常见指令形态、调用约定、栈帧布局、以及如何对照伪代码验证。触发词：反汇编、汇编、调用约定、栈帧、pushad、寄存器、x86、x64。",
+      "tags": [
+        "x86",
+        "x64",
+        "汇编",
+        "反汇编",
+        "基础"
+      ],
+      "source": [
+        "https://sourceware.org/binutils/docs/binutils/objdump.html",
+        "https://learn.microsoft.com/en-us/cpp/cpp/calling-conventions",
+        "https://www.felixcloutier.com/x86/"
+      ],
+      "verified": "已核实（objdump 官方手册、微软调用约定文档、felixcloutier x86 指令参考）；具体指令编码细节以目标架构手册为准",
+      "path": "knowledge/decompilation/disassembly-basics/ENTRY.md"
+    },
+    {
+      "id": "decompilation/dotnet-reverse",
+      "category": "decompilation",
+      "slug": "dotnet-reverse",
+      "name": ".NET 逆向",
+      "description": ".NET 程序集的静态分析：ILSpy/ilspycmd 反编译、de4dot 去混淆、混淆器识别与产物核对。触发词：.NET、C#、IL、ILSpy、ilspycmd、de4dot、ConfuserEx、反混淆。",
+      "tags": [
+        "Windows",
+        ".NET",
+        "CIL",
+        "ILSpy",
+        "ilspycmd",
+        "de4dot"
+      ],
+      "source": [
+        "https://github.com/icsharpcode/ILSpy/blob/master/ICSharpCode.ILSpyCmd/README.md",
+        "https://github.com/0xd4d/de4dot",
+        "https://docs.remnux.org/discover-the-tools/statically+analyze+code/.net"
+      ],
+      "verified": "已核实（ilspycmd 官方 README 的安装与选项、de4dot 仓库、REMnux 许可标注）；de4dot 对新混淆器版本的支持情况需人工复核",
+      "path": "knowledge/decompilation/dotnet-reverse/ENTRY.md"
+    },
+    {
+      "id": "decompilation/js-deobfuscation",
+      "category": "decompilation",
+      "slug": "js-deobfuscation",
+      "name": "JS 混淆还原",
+      "description": "还原被压缩/混淆的 JavaScript：格式化 beautify、字符串数组与解码函数还原、控制流还原思路、以及 hook 运行时取值。触发词：JS 混淆、javascript 逆向、beautify、字符串数组、解混淆、webpack。",
+      "tags": [
+        "JavaScript",
+        "Web",
+        "混淆",
+        "还原",
+        "Node.js"
+      ],
+      "source": [
+        "https://github.com/beautify-web/js-beautify",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval",
+        "https://nodejs.org/api/vm.html"
+      ],
+      "verified": "已核实（js-beautify 仓库与 MIT 许可、MDN eval 文档、Node.js vm 模块文档）；各类混淆器（obfuscator.io 等）的具体还原工具链需人工复核",
+      "path": "knowledge/decompilation/js-deobfuscation/ENTRY.md"
+    },
+    {
+      "id": "decompilation/static-decompiler-selection",
+      "category": "decompilation",
+      "slug": "static-decompiler-selection",
+      "name": "静态反编译",
+      "description": "按目标格式、预算与协作需求在 Ghidra / IDA / radare2 / rizin / jadx / ILSpy 之间选型，并说明各自产物形态与限制。触发词：反编译、静态分析、Ghidra、IDA、radare2、选型、反编译器。",
+      "tags": [
+        "跨平台",
+        "Ghidra",
+        "IDA",
+        "radare2",
+        "rizin",
+        "反编译"
+      ],
+      "source": [
+        "https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Features/Base/src/main/help/help/topics/HeadlessAnalyzer/HeadlessAnalyzer.htm",
+        "https://docs.hex-rays.com/licenses/apache-license-for-ghidra",
+        "https://hex-rays.com/pricing?section=individuals",
+        "https://github.com/rizinorg/rizin",
+        "https://github.com/skylot/jadx"
+      ],
+      "verified": "已核实（Ghidra Headless 官方帮助文档、Ghidra Apache-2.0 许可、IDA 官方定价页对 Free 版能力的说明）；各工具的 GUI 快捷键与版本差异需人工复核",
+      "path": "knowledge/decompilation/static-decompiler-selection/ENTRY.md"
+    },
+    {
+      "id": "decompilation/symbol-recovery",
+      "category": "decompilation",
+      "slug": "symbol-recovery",
+      "name": "符号恢复",
+      "description": "在无符号或符号被剥离的二进制里恢复函数名与类型：符号表、动态符号、导出表、FLIRT/库函数识别、字符串与常量特征。触发词：符号恢复、strip、符号表、导出表、FLIRT、库函数识别、命名。",
+      "tags": [
+        "跨平台",
+        "ELF",
+        "PE",
+        "符号",
+        "FLIRT"
+      ],
+      "source": [
+        "https://sourceware.org/binutils/docs/binutils/objdump.html",
+        "https://sourceware.org/binutils/docs/binutils/readelf.html",
+        "https://docs.hex-rays.com/licenses/apache-license-for-ghidra"
+      ],
+      "verified": "已核实（objdump/readelf 官方手册）；FLIRT 签名文件的具体名称与适用编译器版本随 IDA 版本变化，需人工复核",
+      "path": "knowledge/decompilation/symbol-recovery/ENTRY.md"
+    },
+    {
+      "id": "patching/binary-patching",
+      "category": "patching",
+      "slug": "binary-patching",
+      "name": "二进制补丁原理",
+      "description": "字节级补丁的原理与流程：定位判定点、选择修改方式（改指令/改标志/改返回）、保持文件结构一致、以及补丁的可回滚与验证。触发词：补丁、patch、修改跳转、字节修改、nop、绕过验证、crack。",
+      "tags": [
+        "Windows",
+        "PE",
+        "ELF",
+        "补丁",
+        "patch"
+      ],
+      "source": [
+        "https://sourceware.org/binutils/docs/binutils/objdump.html",
+        "https://github.com/erocarrera/pefile",
+        "https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Features/Base/src/main/help/help/topics/HeadlessAnalyzer/HeadlessAnalyzer.htm"
+      ],
+      "verified": "已核实（objdump 官方手册、pefile 库、Ghidra 官方文档）；补丁字节的具体值取决于目标指令与架构，必须逐样本实测",
+      "path": "knowledge/patching/binary-patching/ENTRY.md"
+    },
+    {
+      "id": "patching/patch-verification",
+      "category": "patching",
+      "slug": "patch-verification",
+      "name": "补丁验证与回滚",
+      "description": "补丁后如何验证行为、定位副作用、保留可回滚记录，以及常见「补丁生效但程序崩溃」的排查顺序。触发词：补丁验证、回滚、补丁副作用、diff、二次校验、崩溃排查。",
+      "tags": [
+        "补丁",
+        "验证",
+        "回滚",
+        "排查"
+      ],
+      "source": [
+        "https://sourceware.org/binutils/docs/binutils/objdump.html",
+        "https://github.com/erocarrera/pefile"
+      ],
+      "verified": "已核实（objdump 与 pefile 文档）；排查顺序为通用工程经验，具体样本需按实际调整",
+      "path": "knowledge/patching/patch-verification/ENTRY.md"
+    },
+    {
+      "id": "protocol/file-format-parsing",
+      "category": "protocol",
+      "slug": "file-format-parsing",
+      "name": "文件格式解析",
+      "description": "解析未知二进制文件格式：魔数定位、结构推断（定长头/变长记录/索引表）、Kaitai Struct 描述与解析器实现、以及交叉验证。触发词：文件格式、格式解析、二进制格式、结构推断、Kaitai、010 Editor 模板。",
+      "tags": [
+        "二进制",
+        "文件格式",
+        "解析",
+        "Kaitai",
+        "工具"
+      ],
+      "source": [
+        "https://kaitai.io/",
+        "https://github.com/kaitai-io/kaitai_struct",
+        "https://doc.kaitai.io/",
+        "https://github.com/WerWolv/ImHex"
+      ],
+      "verified": "已核实（Kaitai Struct 官方文档与仓库、ImHex 仓库 GPL-2.0 许可）；具体格式字段必须基于实际样本实测",
+      "path": "knowledge/protocol/file-format-parsing/ENTRY.md"
+    },
+    {
+      "id": "protocol/firmware-extraction",
+      "category": "protocol",
+      "slug": "firmware-extraction",
+      "name": "固件提取",
+      "description": "从固件镜像中提取文件系统与组件：binwalk 扫描签名、文件系统挂载/解包、组件清单、以及常见失败原因。触发词：固件、firmware、binwalk、文件系统、提取、squashfs、embedded。",
+      "tags": [
+        "Linux",
+        "固件",
+        "binwalk",
+        "嵌入式",
+        "提取"
+      ],
+      "source": [
+        "https://github.com/ReFirmLabs/binwalk",
+        "https://tracker.debian.org/media/packages/b/binwalk/copyright-2.3.4dfsg1-1",
+        "https://github.com/nationalsecurityagency/ghidra/blob/master/Ghidra/Features/Base/src/main/help/help/topics/HeadlessAnalyzer/HeadlessAnalyzer.htm"
+      ],
+      "verified": "已核实（binwalk 官方仓库与 Debian copyright 记录的 MIT/Expat 许可）；binwalk v3 与 v2 的命令行为差异较大，具体版本需人工复核",
+      "path": "knowledge/protocol/firmware-extraction/ENTRY.md"
+    },
+    {
+      "id": "protocol/protocol-reverse-workflow",
+      "category": "protocol",
+      "slug": "protocol-reverse-workflow",
+      "name": "协议逆向流程",
+      "description": "从抓包到协议结构重建的通用流程：流量捕获、字段切分、长度/类型推断、加密识别与密钥定位、状态机重建与重放验证。触发词：协议逆向、抓包、流量分析、字段解析、状态机、重放、解密流量。",
+      "tags": [
+        "网络",
+        "协议",
+        "抓包",
+        "Wireshark",
+        "Scapy",
+        "状态机"
+      ],
+      "source": [
+        "https://www.wireshark.org/docs/",
+        "https://scapy.net/",
+        "https://docs.mitmproxy.org/stable/",
+        "https://github.com/secdev/scapy"
+      ],
+      "verified": "已核实（Wireshark 官方文档、Scapy 官网 GPLv2 声明、mitmproxy 官方文档）；具体协议字段必须基于实际流量与样本实测",
+      "path": "knowledge/protocol/protocol-reverse-workflow/ENTRY.md"
+    },
+    {
+      "id": "toolchain/community-resources",
+      "category": "toolchain",
+      "slug": "community-resources",
+      "name": "社区资源索引",
+      "description": "中文与英文逆向社区的资料入口：论坛、工具集、论文与文档站，以及如何判断资料可用性。触发词：社区资源、看雪、吾爱破解、资料索引、教程、论文、文档。",
+      "tags": [
+        "社区",
+        "资源",
+        "索引",
+        "中文"
+      ],
+      "source": [
+        "https://www.kanxue.com/",
+        "https://www.52pojie.cn/",
+        "https://github.com/NationalSecurityAgency/ghidra",
+        "https://frida.re/docs/home/",
+        "https://evasions.checkpoint.com/",
+        "https://arxiv.org/abs/1811.01190"
+      ],
+      "verified": "部分需人工复核：论坛版块与帖子可见性随时间变化；本条目只列入口与判断方法，不转载具体内容",
+      "path": "knowledge/toolchain/community-resources/ENTRY.md"
+    },
+    {
+      "id": "toolchain/credential-storage-locating",
+      "category": "toolchain",
+      "slug": "credential-storage-locating",
+      "name": "配置与凭证存储定位",
+      "description": "定位程序中配置与凭证的存储位置与保护方式：硬编码常量、配置文件、注册表、数据库、密钥派生链。用于分析样本的数据流，属方法论索引。触发词：配置、凭证、硬编码、密钥、注册表、配置文件、存储定位。",
+      "tags": [
+        "配置",
+        "凭证",
+        "数据流",
+        "Windows",
+        "分析"
+      ],
+      "source": [
+        "https://learn.microsoft.com/en-us/windows/win32/SysInfo/predefined-keys",
+        "https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regopenkeyexa",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.protecteddata"
+      ],
+      "verified": "已核实（微软官方文档：注册表根键、RegOpenKeyEx、DPAPI）；具体样本的存储位置必须实测，标注需人工复核",
+      "path": "knowledge/toolchain/credential-storage-locating/ENTRY.md"
+    },
+    {
+      "id": "toolchain/hash-checksum-identification",
+      "category": "toolchain",
+      "slug": "hash-checksum-identification",
+      "name": "哈希与校验识别",
+      "description": "识别样本中的哈希/校验算法：常量表指纹、长度特征、调用位置，以及用工具比对已知算法。触发词：哈希、校验、CRC、MD5、SHA、算法识别、常量指纹、hashid。",
+      "tags": [
+        "算法识别",
+        "哈希",
+        "CRC",
+        "MD5",
+        "SHA",
+        "常量"
+      ],
+      "source": [
+        "https://github.com/psypanda/hashID",
+        "https://sources.debian.org/src/hashid/3.1.4-4/debian/copyright/",
+        "https://en.wikipedia.org/wiki/Cyclic_redundancy_check",
+        "https://www.rfc-editor.org/rfc/rfc1321"
+      ],
+      "verified": "已核实（hashID 仓库与 Debian copyright 的 GPL-3+ 许可、RFC 1321 的 MD5 定义、CRC 通用资料）；具体常量表与算法变种需按样本实测",
+      "path": "knowledge/toolchain/hash-checksum-identification/ENTRY.md"
+    },
+    {
+      "id": "toolchain/toolchain-quickref",
+      "category": "toolchain",
+      "slug": "toolchain-quickref",
+      "name": "工具链速查",
+      "description": "按任务类型速查常用逆向工具的安装方式、验证命令、许可与官方来源，避免重复检索。触发词：工具链、工具安装、许可证、哪个工具、reverse tools、速查。",
+      "tags": [
+        "工具链",
+        "速查",
+        "安装",
+        "许可"
+      ],
+      "source": [
+        "https://github.com/NationalSecurityAgency/ghidra",
+        "https://github.com/horsicq/Detect-It-Easy",
+        "https://github.com/upx/upx",
+        "https://git.x64dbg.cn/x64dbg/x64dbg",
+        "https://frida.re/docs/home/",
+        "https://github.com/skylot/jadx",
+        "https://github.com/icsharpcode/ILSpy",
+        "https://github.com/ReFirmLabs/binwalk",
+        "https://kaitai.io/"
+      ],
+      "verified": "已核实（各工具官方仓库/官网的安装与许可信息）；版本号与依赖要求随时间变化，安装前以官方 release 为准",
+      "path": "knowledge/toolchain/toolchain-quickref/ENTRY.md"
+    },
+    {
+      "id": "toolchain/windows-kernel-tooling",
+      "category": "toolchain",
+      "slug": "windows-kernel-tooling",
+      "name": "Windows 内核工具",
+      "description": "Windows 内核态分析的常用工具与观测手段：驱动加载、进程/线程与模块观测、内核调试，以及分析时的权限与环境前提。触发词：内核、驱动、driver、WinDbg、kd、ETW、内核调试、rootkit 分析。",
+      "tags": [
+        "Windows",
+        "内核",
+        "驱动",
+        "WinDbg",
+        "调试"
+      ],
+      "source": [
+        "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/",
+        "https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/windbg-command-line-preview",
+        "https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing",
+        "https://learn.microsoft.com/en-us/sysinternals/downloads/procmon"
+      ],
+      "verified": "已核实（微软官方文档：内核驱动、WinDbg 命令行、ETW 概述、Sysinternals）；具体版本的内核调试配置（符号路径、调试端口）需人工复核",
+      "path": "knowledge/toolchain/windows-kernel-tooling/ENTRY.md"
+    },
+    {
+      "id": "unpacking/packer-identification",
+      "category": "unpacking",
+      "slug": "packer-identification",
+      "name": "查壳与脱壳识别",
+      "description": "拿到未知 PE/ELF 样本先判断是否加壳、壳名与版本、位数，再决定脱壳路径。触发词：查壳、加壳识别、壳名、UPX、packer、疑似加壳、熵高、导入表极小。",
+      "tags": [
+        "Windows",
+        "PE",
+        "Linux",
+        "ELF",
+        "DIE",
+        "PEiD",
+        "查壳"
+      ],
+      "source": [
+        "https://github.com/horsicq/Detect-It-Easy/blob/master/docs/RUN.md",
+        "https://www.kali.org/tools/detect-it-easy/",
+        "https://github.com/erocarrera/pefile"
+      ],
+      "verified": "已核实（diec 命令行用法见 DIE 官方 RUN.md；pefile 为公开 PyPI 包）",
+      "path": "knowledge/unpacking/packer-identification/ENTRY.md"
+    },
+    {
+      "id": "unpacking/packer-signature-cheatsheet",
+      "category": "unpacking",
+      "slug": "packer-signature-cheatsheet",
+      "name": "加壳特征速查",
+      "description": "按节名、入口指令、导入表与熵四条线索快速比对常见壳的静态特征，用于查壳阶段的速判与交叉验证。触发词：加壳特征、节名 UPX0、入口 pushad、特征速查、壳识别表。",
+      "tags": [
+        "Windows",
+        "PE",
+        "查壳",
+        "速查表"
+      ],
+      "source": [
+        "https://github.com/horsicq/Detect-It-Easy/blob/master/docs/RUN.md",
+        "https://evasions.checkpoint.com/src/Anti-Debug/techniques/debug-flags.html",
+        "https://github.com/erocarrera/pefile"
+      ],
+      "verified": "部分需人工复核：节名与入口形态来自社区通行经验与公开资料，壳厂商可自定义节名与 stub，表中条目只作线索不作依据",
+      "path": "knowledge/unpacking/packer-signature-cheatsheet/ENTRY.md"
+    },
+    {
+      "id": "unpacking/upx-unpack",
+      "category": "unpacking",
+      "slug": "upx-unpack",
+      "name": "UPX 压缩壳脱壳",
+      "description": "识别为 UPX/ASPack/FSG 等压缩壳后的脱壳流程：官方解包优先，失败走 ESP 定律与内存断点，最后 Scylla 修 IAT。触发词：脱壳、unpack、UPX、ESP 定律、OEP、Scylla、IAT 修复。",
+      "tags": [
+        "Windows",
+        "PE",
+        "UPX",
+        "x64dbg",
+        "Scylla",
+        "脱壳"
+      ],
+      "source": [
+        "https://github.com/upx/upx",
+        "https://github.com/NtQuery/Scylla",
+        "https://help.x64dbg.com/en/latest/introduction/Commandline.html",
+        "https://www.52pojie.cn/thread-2004344-1-1.html"
+      ],
+      "verified": "已核实（upx/Scylla 仓库与 x64dbg 官方命令行文档）；Scylla 的 OEP 字段填 VA 还是 RVA 在不同版本/教程中不一致，标注需人工复核",
+      "path": "knowledge/unpacking/upx-unpack/ENTRY.md"
+    }
+  ]
+}

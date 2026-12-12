@@ -1,0 +1,29 @@
+{
+  "name": "cn-reverse-kit-mcp",
+  "version": "1.0.0",
+  "description": "cn-reverse-kit 的 MCP server：把中文逆向知识条目与工具索引暴露给任意 MCP 客户端",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "index.js",
+  "bin": {
+    "cn-reverse-kit-mcp": "index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "selftest": "node index.js --selftest",
+    "refresh": "node ../scripts/refresh.js",
+    "check": "node ../scripts/check.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "reverse-engineering",
+    "逆向",
+    "knowledge"
+  ],
+  "dependencies": {},
+  "devDependencies": {}
+}
