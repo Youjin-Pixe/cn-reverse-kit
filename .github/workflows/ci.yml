@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: 校验条目、技能与 MCP server
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: MCP server 自测
+        run: node mcp-server/index.js --selftest
+
+      - name: 仓库一致性校验
+        run: node scripts/check.js
+
+      - name: 索引可重建性校验
+        run: node scripts/refresh.js
+
+      - name: 来源链接可达性探测
+        # 外部站点可能限流或短暂不可用；探测失败不阻断合并，由维护者按输出复核
+        continue-on-error: true
+        run: node scripts/refresh.js --probe

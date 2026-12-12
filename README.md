@@ -173,6 +173,21 @@ node scripts/refresh.js     # 重建 data/index.json
 node scripts/check.js       # 校验字段、章节、引用与 README 一致性
 ```
 
+## CI
+
+每次 push 与 PR 会跑 [.github/workflows/ci.yml](.github/workflows/ci.yml)（Node.js 20）：
+
+| 步骤 | 命令 | 说明 |
+|---|---|---|
+| MCP server 自测 | `node mcp-server/index.js --selftest` | 12 项，失败即阻断 |
+| 仓库一致性校验 | `node scripts/check.js` | 36 项，失败即阻断 |
+| 索引可重建性 | `node scripts/refresh.js` | 校验 `tools.json` 结构与 frontmatter |
+| 来源链接探测 | `node scripts/refresh.js --probe` | `continue-on-error`，外部站点限流不阻断合并 |
+
+## 版本
+
+当前版本 [v1.0.0](CHANGELOG.md)，变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## License
 
 MIT，见 [LICENSE](LICENSE)。

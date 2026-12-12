@@ -39,6 +39,25 @@
 - [ ] README Collection 行与目录一一对应（`node scripts/check.js` 通过）
 - [ ] 不包含针对具体目标的攻击载荷、密钥生成、授权绕过成品
 - [ ] `node mcp-server/index.js --selftest` 全部 PASS（涉及工具索引变更时）
+- [ ] CI 通过（[.github/workflows/ci.yml](.github/workflows/ci.yml)）
+
+## CI
+
+每次 push 到 `main` 与每个 PR 都会跑 CI（Node.js 20）：
+
+| 步骤 | 命令 | 失败是否阻断 |
+|---|---|---|
+| MCP server 自测 | `node mcp-server/index.js --selftest` | 是 |
+| 仓库一致性校验 | `node scripts/check.js` | 是 |
+| 索引可重建性 | `node scripts/refresh.js` | 是 |
+| 来源链接探测 | `node scripts/refresh.js --probe` | 否（`continue-on-error`） |
+
+链接探测不阻断是因为外部站点可能限流或短暂不可达；输出里的 `[不可达]` 行需要维护者人工复核。
+
+## 版本与发布
+
+- 变更记录写在 [CHANGELOG.md](CHANGELOG.md)，格式参考 Keep a Changelog，版本号遵循语义化版本。
+- 发布新版本时：更新 CHANGELOG 的版本段 → 提交 → 打 tag（`git tag vX.Y.Z`）→ 推送 tag。
 
 ## 内容标准
 
@@ -57,4 +76,5 @@ skills/<技能名>/SKILL.md
 mcp-server/{package.json,index.js,README.md}
 data/{tools.json,index.json}
 scripts/{refresh.js,check.js}
+.github/{workflows,ISSUE_TEMPLATE,pull_request_template.md}
 ```

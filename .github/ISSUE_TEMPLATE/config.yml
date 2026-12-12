@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题与讨论
+    url: https://github.com/Youjin-Pixe/cn-reverse-kit/discussions
+    about: 用法讨论、经验交流、方法探讨请走 Discussions，Issue 只用于具体条目修正与工具缺陷。
