@@ -1,3 +1,5 @@
+[![M8ven Score](https://m8ven.ai/badge/mcp/youjin-pixe-cn-reverse-kit-gyge24?v=e7c81f0f7a665841777e6a1edfe2e153)](https://m8ven.ai/mcp/youjin-pixe-cn-reverse-kit-gyge24?s=readme)
+
 # cn-reverse-kit
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
